@@ -81,6 +81,22 @@ describe('AnalyticsDataSourceService', () => {
     ]);
   });
 
+  it('places only offices with a recognised place name on the map, without figures', () => {
+    const state = load('georeference-map', () => [
+      { id: 1, name: 'Head Office' },
+      { id: 2, name: 'Nairobi Branch' },
+      { id: 3, name: 'Loan Office' }
+    ]);
+
+    expect(state.mapData).toEqual([
+      { officeId: 2, officeName: 'Nairobi Branch', latitude: -1.2833, longitude: 36.8167, country: 'Kenya' }
+    ]);
+  });
+
+  it('shows no map when no office can be placed', () => {
+    expect(load('georeference-map', () => [{ id: 1, name: 'Head Office' }]).empty).toBe(true);
+  });
+
   it('keeps the reported total and leaves out a trend it cannot work out', () => {
     const state = load('savings-total', () => [{ 'Total Savings': 2500 }]);
 
